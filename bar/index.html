@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Barzinho Not Found | Maders Dev</title>
+    <meta name="description" content="Cardápio de drinks do apê 404 — a casa do João Maders. Menu em versão terminal, com filtro por destilado.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preload" href="../src/styles.css" as="style">
+    <link rel="stylesheet" href="../src/styles.css">
+    <link rel="stylesheet" href="../src/css/bar.css">
+</head>
+<body>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme') || 'dark';
+            document.body.classList.add(t + '-mode');
+        }());
+    </script>
+
+    <!-- Gate de senha (client-side) -->
+    <div class="gate" id="gate">
+        <div class="gate-window">
+            <div class="gate-titlebar">
+                <div class="gate-dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+                <span class="t">guest@apt-404 — ~/bar</span>
+            </div>
+            <div class="gate-body">
+                <p class="gate-line"><span class="usr">guest@apt-404</span>:~$ ssh bar@404</p>
+                <p class="gate-line muted">Acesso restrito. Autenticação necessária.</p>
+                <form class="gate-form" id="gateForm" autocomplete="off">
+                    <div class="gate-field">
+                        <label for="gatePass">password:</label>
+                        <input type="password" id="gatePass" inputmode="numeric" autocomplete="off" aria-label="Senha de acesso" />
+                    </div>
+                    <button type="submit" class="gate-btn">unlock()</button>
+                </form>
+                <p class="gate-error" id="gateError" role="alert"></p>
+                <p class="gate-hint">// dica: o número do apê</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação (reusa o header do site) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../src/maders-dev-header-logo.svg" alt="Maders Dev" class="logo-dark">
+                <img src="../src/maders-dev-header-logo-black.svg" alt="Maders Dev" class="logo-light">
+            </a>
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="../index.html#about" class="nav-link">Sobre</a></li>
+                    <li><a href="../index.html#experience" class="nav-link">Experiência</a></li>
+                    <li><a href="../index.html#contact" class="nav-link">Contato</a></li>
+                </ul>
+                <a href="../index.html" class="lang-switch">← site</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo escuro">🌙</button>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="../index.html#about" class="nav-link mobile-link">Sobre</a></li>
+                <li><a href="../index.html#experience" class="nav-link mobile-link">Experiência</a></li>
+                <li><a href="../index.html#contact" class="nav-link mobile-link">Contato</a></li>
+            </ul>
+            <a href="../index.html" class="lang-switch">← voltar ao site</a>
+            <button class="theme-toggle" id="themeToggleMobile" aria-label="Alternar modo escuro">🌙</button>
+        </div>
+    </nav>
+
+    <main id="barMain">
+        <div class="bar">
+
+            <!-- hero -->
+            <p class="prompt"><span class="usr">guest@apt-404</span>:~$ curl 404.bar/menu</p>
+            <p class="status">HTTP/1.1 <span class="ok">200 OK</span> · content-type: application/drinks</p>
+
+            <div class="bar-hero">
+                <div class="bar-404" aria-hidden="true">404</div>
+                <h1 class="bar-headline">Barzinho <span class="nf">not found</span></h1>
+                <p class="bar-sub">Bar não encontrado neste endereço — mentira, você achou. Cardápio da casa, servido no apê 404 por um dev que troca semicolons por gelo.</p>
+            </div>
+
+            <!-- stack -->
+            <section class="bar-sec">
+                <p class="bar-label"><span class="hash">#</span> THE STACK <span class="n">// o que tem em casa</span></p>
+                <div class="bar-imports">
+                    <div class="ln"><span class="kw">import</span> <span class="brace">{</span> Aperol, Campari, Fernet, Jäger, Gin, Vodka, Prosecco, Martini Bianco <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/spirits"</span></div>
+                    <div class="ln"><span class="kw">import</span> <span class="brace">{</span> laranja, limão, cola, soda, tônica, xarope, gengibre, gingerBeer <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/mixers"</span></div>
+                    <div class="ln"><span class="cmt-inline">// status: stack completa · ginger beer instalada [ok]</span></div>
+                </div>
+            </section>
+
+            <!-- drinks -->
+            <section class="bar-sec">
+                <p class="bar-label"><span class="hash">#</span> DRINKS <span class="n" id="barCount">// 16 servindo</span></p>
+
+                <div class="bar-filters" role="group" aria-label="Filtrar por base">
+                    <button class="bar-chip" data-filter="all" aria-pressed="true"><span class="c">all</span> ·()</button>
+                    <button class="bar-chip" data-filter="gin" aria-pressed="false"><span class="c">base:</span> gin</button>
+                    <button class="bar-chip" data-filter="vodka" aria-pressed="false"><span class="c">base:</span> vodka</button>
+                    <button class="bar-chip" data-filter="aperitivo" aria-pressed="false"><span class="c">base:</span> aperitivo</button>
+                    <button class="bar-chip" data-filter="noturno" aria-pressed="false"><span class="c">base:</span> noturno</button>
+                </div>
+
+                <div class="bar-drinks" id="barDrinks">
+
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> aperolSpritz<span class="paren">()</span></h3><span class="bar-tag">spritz</span></div>
+                        <p class="bar-args"><span class="ml">90ml</span> Prosecco <span class="sep">·</span> <span class="ml">60ml</span> Aperol <span class="sep">·</span> <span class="ml">30ml</span> soda <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Taça com bastante gelo. Prosecco, Aperol e soda. Mexa suave.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> campariSpritz<span class="paren">()</span></h3><span class="bar-tag">spritz</span></div>
+                        <p class="bar-args"><span class="ml">60ml</span> Prosecco <span class="sep">·</span> <span class="ml">40ml</span> Campari <span class="sep">·</span> <span class="ml">30ml</span> soda <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Monte direto na taça com gelo e mexa de leve.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="gin">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginTonica<span class="paren">()</span></h3><span class="bar-tag">gin</span></div>
+                        <p class="bar-args"><span class="ml">40ml</span> Gin <span class="sep">·</span> <span class="ml">120–150ml</span> tônica <span class="sep">·</span> limão</p>
+                        <p class="bar-cmt">// Copo alto cheio de gelo. Gin, tônica e rodela ou casca de limão.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="vodka">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> vodkaTonica<span class="paren">()</span></h3><span class="bar-tag">vodka</span></div>
+                        <p class="bar-args"><span class="ml">40ml</span> Absolut <span class="sep">·</span> <span class="ml">120–150ml</span> tônica <span class="sep">·</span> limão</p>
+                        <p class="bar-cmt">// Monte direto no copo com gelo e complete com tônica.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="gin">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginFizz<span class="paren">()</span></h3><span class="bar-tag">gin</span></div>
+                        <p class="bar-args"><span class="ml">45ml</span> Gin <span class="sep">·</span> <span class="ml">25ml</span> limão <span class="sep">·</span> <span class="ml">15ml</span> xarope <span class="sep">·</span> soda</p>
+                        <p class="bar-cmt">// Misture gin, limão e xarope com gelo. Complete com soda.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> americano<span class="paren">()</span></h3><span class="bar-tag">negroni</span></div>
+                        <p class="bar-args"><span class="ml">30ml</span> Campari <span class="sep">·</span> <span class="ml">30ml</span> Martini Bianco <span class="sep">·</span> <span class="ml">60–90ml</span> soda <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Copo baixo com gelo. Campari + Bianco, completa com soda. <span class="flag">// no gin · versão clara</span></p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> negroniSbagliato<span class="paren">()</span></h3><span class="bar-tag">negroni</span></div>
+                        <p class="bar-args"><span class="ml">30ml</span> Campari <span class="sep">·</span> <span class="ml">30ml</span> Martini Bianco <span class="sep">·</span> <span class="ml">60ml</span> Prosecco <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Campari e Bianco sobre gelo; completa com Prosecco. <span class="flag">// versão branca</span></p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> negroniAlongado<span class="paren">()</span></h3><span class="bar-tag">negroni</span></div>
+                        <p class="bar-args"><span class="ml">20ml</span> Gin <span class="sep">·</span> <span class="ml">20ml</span> Campari <span class="sep">·</span> <span class="ml">20ml</span> Martini Bianco <span class="sep">·</span> <span class="ml">60ml</span> soda</p>
+                        <p class="bar-cmt">// Gin + Campari + Bianco. Mexa com bastante gelo e finalize com laranja.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="vodka">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> moscowMule<span class="bar-mark">404</span><span class="paren">()</span></h3><span class="bar-tag">mule</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Vodka <span class="sep">·</span> <span class="ml">20ml</span> limão <span class="sep">·</span> <span class="ml">10–15ml</span> xarope <span class="sep">·</span> <span class="ml">60–90ml</span> soda <span class="sep">·</span> espuma de gengibre</p>
+                        <p class="bar-cmt">// Vodka, limão e xarope com gelo. Soda, mexa, finaliza com espuma.</p>
+                        <p class="bar-cmt"><span class="flag">// patch:</span> ginger beer já na stack — esta é a versão com espuma pro aroma; peça o moscowMuleClassico() pra bolha.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="vodka">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> moscowMuleClassico<span class="paren">()</span></h3><span class="bar-tag">mule</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Vodka <span class="sep">·</span> <span class="ml">20ml</span> limão <span class="sep">·</span> <span class="ml">10–15ml</span> xarope <span class="sep">·</span> <span class="ml">100–120ml</span> ginger beer <span class="sep">·</span> espuma opcional</p>
+                        <p class="bar-cmt">// Monte com gelo. Completa com ginger beer e finaliza com espuma.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="gin">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginMule<span class="paren">()</span></h3><span class="bar-tag">mule</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Gin <span class="sep">·</span> <span class="ml">20ml</span> limão <span class="sep">·</span> <span class="ml">10ml</span> xarope <span class="sep">·</span> <span class="ml">100–120ml</span> ginger beer</p>
+                        <p class="bar-cmt">// Monte com gelo. Completa com ginger beer.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="vodka">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> vodkaSour<span class="paren">()</span></h3><span class="bar-tag">sour</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Vodka <span class="sep">·</span> <span class="ml">25ml</span> limão <span class="sep">·</span> <span class="ml">20ml</span> xarope</p>
+                        <p class="bar-cmt">// Agite com gelo e coe para copo com gelo novo. <span class="flag">// sem clara</span></p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="gin">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginSour<span class="paren">()</span></h3><span class="bar-tag">sour</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Gin <span class="sep">·</span> <span class="ml">25ml</span> limão <span class="sep">·</span> <span class="ml">20ml</span> xarope</p>
+                        <p class="bar-cmt">// Agite com gelo e coe para copo com gelo novo.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="vodka">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> screwdriver<span class="paren">()</span></h3><span class="bar-tag">citrus</span></div>
+                        <p class="bar-args"><span class="ml">45ml</span> Vodka <span class="sep">·</span> <span class="ml">120ml</span> suco de laranja</p>
+                        <p class="bar-cmt">// Misture no copo com gelo. Laranja espremida na hora.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="noturno">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> fernetComCola<span class="paren">()</span></h3><span class="bar-tag">after-hours</span></div>
+                        <p class="bar-args"><span class="ml">30–40ml</span> Fernet <span class="sep">·</span> <span class="ml">120–150ml</span> cola <span class="sep">·</span> limão</p>
+                        <p class="bar-cmt">// Copo alto cheio de gelo. Fernet, cola e um toque de limão.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="noturno">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> jagerColdBrewCola<span class="paren">()</span></h3><span class="bar-tag">after-hours</span></div>
+                        <p class="bar-args"><span class="ml">30–40ml</span> Jäger Cold Brew <span class="sep">·</span> <span class="ml">120–150ml</span> cola <span class="sep">·</span> casca de laranja</p>
+                        <p class="bar-cmt">// Monte com gelo, completa com cola e finaliza com casca de laranja.</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- readme -->
+            <section class="bar-sec">
+                <p class="bar-label"><span class="hash">#</span> README <span class="n">// house mix</span></p>
+                <div class="bar-readme">
+                    <h3>xarope() — simple syrup 1:1</h3>
+                    <p>Partes iguais de açúcar e água. Aquece em fogo baixo só até dissolver, sem ferver. Esfria e guarda em pote limpo e fechado na geladeira. <span class="dim">Faz pouco de cada vez; descarta se mudar cheiro ou aparência.</span></p>
+                    <p class="dim">tuning: mais mixer = mais leve · mais limão corta a doçura · mais xarope suaviza a acidez · sempre bastante gelo.</p>
+                </div>
+            </section>
+
+            <div class="bar-disclaimer">
+                <span>drink responsibly</span>
+                <span>don't drink &amp; drive</span>
+                <span class="sig">// 404 bar — no bugs, just drinks</span>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer (reusa o do site) -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="footerYear">2026</span> João Maders. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../src/js/theme.js"></script>
+    <script src="../src/js/nav.js"></script>
+    <script src="../src/js/bar.js"></script>
+</body>
+</html>
