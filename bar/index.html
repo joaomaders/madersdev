@@ -92,14 +92,14 @@
                 <p class="bar-label"><span class="hash">#</span> THE STACK <span class="n">// o que tem em casa</span></p>
                 <div class="bar-imports">
                     <div class="ln"><span class="kw">import</span> <span class="brace">{</span> Aperol, Campari, Fernet, Jäger, Gin, Vodka, Prosecco, Martini Bianco <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/spirits"</span></div>
-                    <div class="ln"><span class="kw">import</span> <span class="brace">{</span> laranja, limão, cola, soda, tônica, xarope, gengibre, gingerBeer <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/mixers"</span></div>
+                    <div class="ln"><span class="kw">import</span> <span class="brace">{</span> laranja, limão, cola, soda, tônica, sprite, schweppesCitrus, xarope, gengibre, gingerBeer <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/mixers"</span></div>
                     <div class="ln"><span class="cmt-inline">// status: stack completa · ginger beer instalada [ok]</span></div>
                 </div>
             </section>
 
             <!-- drinks -->
             <section class="bar-sec">
-                <p class="bar-label"><span class="hash">#</span> DRINKS <span class="n" id="barCount">// 16 servindo</span></p>
+                <p class="bar-label"><span class="hash">#</span> DRINKS <span class="n" id="barCount">// 20 servindo</span></p>
 
                 <div class="bar-filters" role="group" aria-label="Filtrar por base">
                     <button class="bar-chip" data-filter="all" aria-pressed="true"><span class="c">all</span> ·()</button>
@@ -123,6 +123,18 @@
                         <p class="bar-cmt">// Monte direto na taça com gelo e mexa de leve.</p>
                     </article>
 
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> aperolSprite<span class="paren">()</span></h3><span class="bar-tag">spritz</span></div>
+                        <p class="bar-args"><span class="ml">60ml</span> Aperol <span class="sep">·</span> <span class="ml">120ml</span> Sprite <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Taça com gelo. Aperol e Sprite, finaliza com laranja. <span class="flag">// spritz doce, sem bolha de prosecco</span></p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> campariCitrus<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
+                        <p class="bar-args"><span class="ml">40ml</span> Campari <span class="sep">·</span> <span class="ml">120ml</span> Schweppes Citrus <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Copo alto com gelo. Campari e Schweppes Citrus; casca de laranja.</p>
+                    </article>
+
                     <article class="bar-drink" data-cat="gin">
                         <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginTonica<span class="paren">()</span></h3><span class="bar-tag">gin</span></div>
                         <p class="bar-args"><span class="ml">40ml</span> Gin <span class="sep">·</span> <span class="ml">120–150ml</span> tônica <span class="sep">·</span> limão</p>
@@ -135,10 +147,22 @@
                         <p class="bar-cmt">// Monte direto no copo com gelo e complete com tônica.</p>
                     </article>
 
+                    <article class="bar-drink" data-cat="vodka">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> vodkaCitrus<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
+                        <p class="bar-args"><span class="ml">40ml</span> Vodka <span class="sep">·</span> <span class="ml">120ml</span> Schweppes Citrus <span class="sep">·</span> limão</p>
+                        <p class="bar-cmt">// Monte no copo com gelo e complete com Schweppes Citrus.</p>
+                    </article>
+
                     <article class="bar-drink" data-cat="gin">
                         <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginFizz<span class="paren">()</span></h3><span class="bar-tag">gin</span></div>
                         <p class="bar-args"><span class="ml">45ml</span> Gin <span class="sep">·</span> <span class="ml">25ml</span> limão <span class="sep">·</span> <span class="ml">15ml</span> xarope <span class="sep">·</span> soda</p>
                         <p class="bar-cmt">// Misture gin, limão e xarope com gelo. Complete com soda.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="gin">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginSprite<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
+                        <p class="bar-args"><span class="ml">45ml</span> Gin <span class="sep">·</span> <span class="ml">120ml</span> Sprite <span class="sep">·</span> limão <span class="sep">·</span> hortelã (opcional)</p>
+                        <p class="bar-cmt">// Copo alto cheio de gelo. Gin, Sprite e limão. Refrescante.</p>
                     </article>
 
                     <article class="bar-drink" data-cat="aperitivo">
