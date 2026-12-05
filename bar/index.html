@@ -93,13 +93,14 @@
                 <div class="bar-imports">
                     <div class="ln"><span class="kw">import</span> <span class="brace">{</span> Aperol, Campari, Fernet, Jäger, Gin, Vodka, Prosecco, Martini Bianco <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/spirits"</span></div>
                     <div class="ln"><span class="kw">import</span> <span class="brace">{</span> laranja, limão, cola, soda, tônica, sprite, schweppesCitrus, xarope, gengibre, gingerBeer <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/mixers"</span></div>
-                    <div class="ln"><span class="cmt-inline">// status: stack completa · ginger beer instalada [ok]</span></div>
+                    <div class="ln"><span class="kw">import</span> <span class="brace">{</span> redBullTropical, smirnoffIceTropical <span class="brace">}</span> <span class="kw">from</span> <span class="str">"@404/energy"</span></div>
+                    <div class="ln"><span class="cmt-inline">// status: estoque reforçado · tropical mode on</span></div>
                 </div>
             </section>
 
             <!-- drinks -->
             <section class="bar-sec">
-                <p class="bar-label"><span class="hash">#</span> DRINKS <span class="n" id="barCount">// 20 servindo</span></p>
+                <p class="bar-label"><span class="hash">#</span> DRINKS <span class="n" id="barCount">// 30 servindo</span></p>
 
                 <div class="bar-filters" role="group" aria-label="Filtrar por base">
                     <button class="bar-chip" data-filter="all" aria-pressed="true"><span class="c">all</span> ·()</button>
@@ -107,6 +108,7 @@
                     <button class="bar-chip" data-filter="vodka" aria-pressed="false"><span class="c">base:</span> vodka</button>
                     <button class="bar-chip" data-filter="aperitivo" aria-pressed="false"><span class="c">base:</span> aperitivo</button>
                     <button class="bar-chip" data-filter="noturno" aria-pressed="false"><span class="c">base:</span> noturno</button>
+                    <button class="bar-chip" data-filter="energia" aria-pressed="false"><span class="c">base:</span> energia</button>
                 </div>
 
                 <div class="bar-drinks" id="barDrinks">
@@ -135,6 +137,18 @@
                         <p class="bar-cmt">// Copo alto com gelo. Campari e Schweppes Citrus; casca de laranja.</p>
                     </article>
 
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> campariSprite<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
+                        <p class="bar-args"><span class="ml">40ml</span> Campari <span class="sep">·</span> <span class="ml">120ml</span> Sprite <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Copo alto com gelo. Campari e Sprite; casca de laranja. <span class="flag">// amargo-doce</span></p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="aperitivo">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> aperolCitrus<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
+                        <p class="bar-args"><span class="ml">60ml</span> Aperol <span class="sep">·</span> <span class="ml">120ml</span> Schweppes Citrus <span class="sep">·</span> laranja</p>
+                        <p class="bar-cmt">// Taça ou copo alto com gelo. Aperol e Schweppes Citrus; laranja.</p>
+                    </article>
+
                     <article class="bar-drink" data-cat="gin">
                         <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginTonica<span class="paren">()</span></h3><span class="bar-tag">gin</span></div>
                         <p class="bar-args"><span class="ml">40ml</span> Gin <span class="sep">·</span> <span class="ml">120–150ml</span> tônica <span class="sep">·</span> limão</p>
@@ -153,6 +167,12 @@
                         <p class="bar-cmt">// Monte no copo com gelo e complete com Schweppes Citrus.</p>
                     </article>
 
+                    <article class="bar-drink" data-cat="vodka">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> vodkaSprite<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
+                        <p class="bar-args"><span class="ml">40ml</span> Vodka <span class="sep">·</span> <span class="ml">120ml</span> Sprite <span class="sep">·</span> limão</p>
+                        <p class="bar-cmt">// Monte no copo com gelo e complete com Sprite. Lemonada turbinada.</p>
+                    </article>
+
                     <article class="bar-drink" data-cat="gin">
                         <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginFizz<span class="paren">()</span></h3><span class="bar-tag">gin</span></div>
                         <p class="bar-args"><span class="ml">45ml</span> Gin <span class="sep">·</span> <span class="ml">25ml</span> limão <span class="sep">·</span> <span class="ml">15ml</span> xarope <span class="sep">·</span> soda</p>
@@ -163,6 +183,12 @@
                         <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginSprite<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
                         <p class="bar-args"><span class="ml">45ml</span> Gin <span class="sep">·</span> <span class="ml">120ml</span> Sprite <span class="sep">·</span> limão <span class="sep">·</span> hortelã (opcional)</p>
                         <p class="bar-cmt">// Copo alto cheio de gelo. Gin, Sprite e limão. Refrescante.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="gin">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginCitrus<span class="paren">()</span></h3><span class="bar-tag">highball</span></div>
+                        <p class="bar-args"><span class="ml">45ml</span> Gin <span class="sep">·</span> <span class="ml">120ml</span> Schweppes Citrus <span class="sep">·</span> limão</p>
+                        <p class="bar-cmt">// Copo alto cheio de gelo. Gin e Schweppes Citrus; casca de limão.</p>
                     </article>
 
                     <article class="bar-drink" data-cat="aperitivo">
@@ -230,6 +256,42 @@
                         <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> jagerColdBrewCola<span class="paren">()</span></h3><span class="bar-tag">after-hours</span></div>
                         <p class="bar-args"><span class="ml">30–40ml</span> Jäger Cold Brew <span class="sep">·</span> <span class="ml">120–150ml</span> cola <span class="sep">·</span> casca de laranja</p>
                         <p class="bar-cmt">// Monte com gelo, completa com cola e finaliza com casca de laranja.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="energia">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> vodkaRedBull<span class="paren">()</span></h3><span class="bar-tag">energético</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Vodka <span class="sep">·</span> <span class="ml">150ml</span> Red Bull Tropical</p>
+                        <p class="bar-cmt">// Copo alto com gelo. Vodka e Red Bull Tropical. O clássico do perrengue.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="energia">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> ginRedBull<span class="paren">()</span></h3><span class="bar-tag">energético</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Gin <span class="sep">·</span> <span class="ml">150ml</span> Red Bull Tropical</p>
+                        <p class="bar-cmt">// Copo alto com gelo. Gin e Red Bull Tropical. Botânico + tropical.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="energia">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> jagerBomb<span class="paren">()</span></h3><span class="bar-tag">bomb</span></div>
+                        <p class="bar-args"><span class="ml">30ml</span> Jäger Cold Brew <span class="sep">·</span> <span class="ml">150ml</span> Red Bull Tropical</p>
+                        <p class="bar-cmt">// Shot de Jäger no copinho, derruba no copo de Red Bull e vira. <span class="flag">// sudo drink</span></p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="energia">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> smirnoffIce<span class="paren">()</span></h3><span class="bar-tag">tropical</span></div>
+                        <p class="bar-args"><span class="ml">1x</span> Smirnoff Ice Tropical <span class="sep">·</span> gelo <span class="sep">·</span> limão (opcional)</p>
+                        <p class="bar-cmt">// Já vem pronta. Sirva bem gelada; limão realça o tropical.</p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="energia">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> skittlesBomb<span class="paren">()</span></h3><span class="bar-tag">bomb</span></div>
+                        <p class="bar-args"><span class="ml">30ml</span> Jäger <span class="sep">·</span> <span class="ml">1x</span> Smirnoff Ice Tropical</p>
+                        <p class="bar-cmt">// Shot de Jäger derrubado na Smirnoff Ice. Vira rápido. <span class="flag">// deploy imediato</span></p>
+                    </article>
+
+                    <article class="bar-drink" data-cat="energia">
+                        <div class="bar-drink-head"><h3 class="bar-fn"><span class="kw">const</span> tropical<span class="bar-mark">404</span><span class="paren">()</span></h3><span class="bar-tag">house</span></div>
+                        <p class="bar-args"><span class="ml">50ml</span> Vodka <span class="sep">·</span> <span class="ml">80ml</span> Red Bull Tropical <span class="sep">·</span> <span class="ml">80ml</span> Smirnoff Ice Tropical <span class="sep">·</span> Sprite pra completar <span class="sep">·</span> limão</p>
+                        <p class="bar-cmt">// Copo grande cheio de gelo. Tudo que é tropical junto. <span class="flag">// 500 Internal Party Error</span></p>
                     </article>
 
                 </div>
